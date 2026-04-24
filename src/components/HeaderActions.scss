@@ -1,0 +1,60 @@
+.header-actions {
+  display: flex;
+  align-items: center;
+  align-self: stretch;
+  height: 100%;
+  gap: 6px;
+  padding-right: 16px;
+  flex-wrap: wrap;
+
+  @media (max-width: 600px) {
+    align-self: auto;
+    height: auto;
+    padding: 8px 16px 10px;
+  }
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 6px 12px;
+  border: 1px solid var(--btn-border);
+  border-radius: 6px;
+  background: var(--btn-bg);
+  color: var(--btn-text);
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition:
+    background 0.15s,
+    border-color 0.15s;
+  line-height: 1;
+
+  svg {
+    font-size: 16px;
+    flex-shrink: 0;
+  }
+
+  &:hover {
+    background: var(--btn-hover-bg);
+    border-color: var(--btn-hover-border);
+  }
+
+  &:focus-visible {
+    outline: 3px solid var(--btn-focus-outline);
+    outline-offset: 2px;
+    box-shadow: 0 0 0 5px var(--btn-focus-halo);
+  }
+
+  &:disabled {
+    opacity: 0.38;
+    cursor: not-allowed;
+  }
+}
+
+.btn-copied {
+  background: var(--btn-copied-bg);
+  border-color: var(--btn-copied-border);
+  color: var(--btn-copied-text);
+}

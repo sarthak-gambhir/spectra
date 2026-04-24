@@ -1,0 +1,15 @@
+.debounced-color-picker {
+  position: fixed;
+  z-index: 1;
+  opacity: 0;
+  transform: translateY(6px) scale(0.98);
+  transform-origin: top left;
+  animation: color-picker-enter 200ms ease-out forwards;
+}
+
+@keyframes color-picker-enter {
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}

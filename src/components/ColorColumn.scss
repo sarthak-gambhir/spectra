@@ -1,0 +1,87 @@
+.column {
+  flex: 1;
+  min-width: 80px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  position: relative;
+  transition: background-color 0.3s ease;
+  overflow: hidden;
+  cursor: default;
+
+  @media (max-width: 600px) {
+    flex: none;
+    height: 120px;
+  }
+}
+
+.column-drag-handle {
+  position: absolute;
+  top: 8px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 20px;
+  color: inherit;
+  opacity: 0;
+  cursor: grab;
+  transition: opacity 0.15s;
+
+  svg {
+    width: 20px;
+    height: 20px;
+    flex-shrink: 0;
+  }
+
+  &:active {
+    cursor: grabbing;
+  }
+}
+
+.column:hover .column-drag-handle,
+.column:focus-within .column-drag-handle {
+  opacity: 1;
+}
+
+.column-hex {
+  font-family: var(--mono);
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 90%;
+  pointer-events: none;
+  user-select: none;
+}
+
+.column-title {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.4px;
+  text-transform: uppercase;
+  max-width: 90%;
+  white-space: normal;
+  overflow: visible;
+  text-overflow: unset;
+  text-align: center;
+  min-height: 64px;
+  pointer-events: none;
+  user-select: none;
+  line-height: 16px;
+}
+
+.column-dragging {
+  opacity: 0.45;
+}
+
+.column-drag-over {
+  box-shadow: inset 4px 0 0 color-mix(in srgb, currentColor 45%, transparent);
+}

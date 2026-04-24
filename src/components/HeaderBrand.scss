@@ -1,0 +1,41 @@
+.header-brand {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  align-self: stretch;
+  height: 100%;
+  padding: 0 22px;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--brand-text);
+  text-decoration: none;
+  background: var(--brand-gradient);
+  background-size: 250% 100%;
+  background-position: 0% 50%;
+  transition: background-position 0.45s ease;
+  user-select: none;
+
+  &:hover {
+    background-position: 100% 50%;
+  }
+
+  &:focus-visible {
+    outline: 3px solid var(--brand-focus-outline);
+    outline-offset: 2px;
+    box-shadow: 0 0 0 5px var(--brand-focus-halo);
+  }
+
+  @media (max-width: 600px) {
+    align-self: auto;
+    height: 52px;
+  }
+}
+
+.header-brand-icon {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+  display: block;
+}

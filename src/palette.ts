@@ -85,6 +85,15 @@ export function removeColumnById(
   return columns.filter((col) => col.id !== id);
 }
 
+/** Update one column color by id */
+export function setColumnColor(
+  columns: PaletteColumn[],
+  id: string,
+  color: string,
+): PaletteColumn[] {
+  return columns.map((col) => (col.id === id ? { ...col, color } : col));
+}
+
 /** Move a column to a target index */
 export function reorderColumns(
   columns: PaletteColumn[],
