@@ -1,0 +1,85 @@
+.column-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  margin-top: 32px;
+
+  .tooltip-bubble {
+    bottom: auto;
+    top: calc(100% + 8px);
+  }
+
+  .tooltip-wrap:hover .tooltip-bubble,
+  .tooltip-wrap:focus-within .tooltip-bubble {
+    transform: translateX(-50%) translateY(0);
+  }
+}
+
+.col-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  padding: 4px;
+  border: none;
+  border-radius: 8px;
+  background: transparent;
+  color: inherit;
+  font-size: 16px;
+  cursor: pointer;
+  opacity: 0;
+  transition:
+    opacity 0.15s,
+    background 0.15s;
+
+  svg {
+    display: block;
+    width: 24px;
+    height: 24px;
+    flex-shrink: 0;
+  }
+
+  &:hover {
+    opacity: 1;
+    background: color-mix(in srgb, currentColor 15%, transparent);
+  }
+
+  &:focus-visible {
+    outline: 3px solid currentColor;
+    outline-offset: 2px;
+    box-shadow: 0 0 0 5px var(--col-btn-focus-halo);
+    opacity: 1;
+  }
+}
+
+.column:hover .col-btn-lock,
+.column:hover .col-btn-copy,
+.column:hover .col-btn-remove,
+.column:focus-within .col-btn-lock,
+.column:focus-within .col-btn-copy,
+.column:focus-within .col-btn-remove {
+  opacity: 0.75;
+}
+
+.col-btn-lock-locked,
+.col-btn-copy-active {
+  opacity: 0.75;
+}
+
+.col-btn-lock-locked {
+  opacity: 1;
+}
+
+@media (hover: none) {
+  .col-btn-lock,
+  .col-btn-copy,
+  .col-btn-remove {
+    opacity: 0.75;
+  }
+
+  .col-btn-lock-locked {
+    opacity: 1;
+  }
+}

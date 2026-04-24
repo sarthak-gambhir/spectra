@@ -1,0 +1,65 @@
+.column-edge {
+  position: relative;
+  width: 0;
+  flex: 0 0 0;
+  z-index: 3;
+
+  .tooltip-wrap {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+  }
+
+  .tooltip-bubble {
+    top: calc(100% + 8px);
+    bottom: auto;
+  }
+}
+
+.edge-add-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  padding: 4px;
+  border: 2px solid var(--btn-text);
+  border-radius: 16px;
+  background: var(--btn-bg);
+  color: var(--btn-text);
+  opacity: 0;
+  pointer-events: none;
+  transition:
+    opacity 0.15s,
+    background 0.15s;
+  cursor: pointer;
+
+  svg {
+    width: 24px;
+    height: 24px;
+    flex-shrink: 0;
+  }
+
+  &:focus-visible {
+    outline: 3px solid currentColor;
+    outline-offset: 2px;
+    opacity: 1;
+    pointer-events: auto;
+  }
+}
+
+.column:hover + .column-edge .edge-add-btn,
+.column-edge:hover .edge-add-btn,
+.column-edge:focus-within .edge-add-btn,
+.column:focus-within + .column-edge .edge-add-btn {
+  opacity: 0.9;
+  pointer-events: auto;
+}
+
+@media (hover: none) {
+  .edge-add-btn {
+    opacity: 0.9;
+    pointer-events: auto;
+  }
+}
