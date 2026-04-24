@@ -18,6 +18,18 @@
   font-family: var(--sans);
 }
 
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
 // ─── Header ───────────────────────────────────────────────────────────────────
 
 .header {
@@ -50,14 +62,7 @@
   text-transform: uppercase;
   color: var(--brand-text);
   text-decoration: none;
-  background: linear-gradient(
-    120deg,
-    var(--brand-grad-1) 0%,
-    var(--brand-grad-2) 15%,
-    var(--brand-grad-3) 50%,
-    var(--brand-grad-2) 85%,
-    var(--brand-grad-1) 100%
-  );
+  background: var(--brand-gradient);
   background-size: 250% 100%;
   background-position: 0% 50%;
   transition: background-position 0.45s ease;
@@ -149,15 +154,56 @@
   color: var(--btn-copied-text);
 }
 
+// ─── Tooltip ─────────────────────────────────────────────────────────────────
+
+.tooltip-wrap {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+}
+
+.tooltip-bubble {
+  position: absolute;
+  left: 50%;
+  bottom: calc(100% + 8px);
+  transform: translateX(-50%) translateY(4px);
+  background: var(--tooltip-bg);
+  color: var(--tooltip-text);
+  border: 1px solid var(--tooltip-border);
+  border-radius: 6px;
+  padding: 4px 8px;
+  font-size: 12px;
+  line-height: 1;
+  letter-spacing: 0.2px;
+  white-space: nowrap;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition:
+    opacity 0.16s ease,
+    transform 0.16s ease,
+    visibility 0.16s ease;
+  z-index: 50;
+}
+
+.tooltip-wrap:hover .tooltip-bubble,
+.tooltip-wrap:focus-within .tooltip-bubble {
+  opacity: 1;
+  visibility: visible;
+  transform: translateX(-50%) translateY(0);
+}
+
 // ─── Palette ──────────────────────────────────────────────────────────────────
 
 .palette {
   display: flex;
   flex: 1;
-  overflow: hidden;
+  overflow-x: auto;
+  overflow-y: hidden;
 
   @media (max-width: 600px) {
     flex-direction: column;
+    overflow-x: hidden;
     overflow-y: auto;
   }
 }
@@ -171,15 +217,47 @@
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 16px;
+  gap: 10px;
   position: relative;
   transition: background-color 0.3s ease;
   overflow: hidden;
+  cursor: default;
 
   @media (max-width: 600px) {
     flex: none;
     height: 120px;
   }
+}
+
+.column-drag-handle {
+  position: absolute;
+  top: 8px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 20px;
+  color: inherit;
+  opacity: 0;
+  cursor: grab;
+  transition: opacity 0.15s;
+
+  svg {
+    width: 20px;
+    height: 20px;
+    flex-shrink: 0;
+  }
+
+  &:active {
+    cursor: grabbing;
+  }
+}
+
+.column:hover .column-drag-handle,
+.column:focus-within .column-drag-handle {
+  opacity: 1;
 }
 
 .column-hex {
@@ -196,11 +274,89 @@
   user-select: none;
 }
 
+.column-title {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.4px;
+  text-transform: uppercase;
+  max-width: 90%;
+  white-space: normal;
+  overflow: visible;
+  text-overflow: unset;
+  text-align: center;
+  min-height: 64px;
+  pointer-events: none;
+  user-select: none;
+  line-height: 16px;
+}
+
 .column-actions {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 8px;
+  gap: 12px;
+  margin-top: 32px;
+
+  .tooltip-bubble {
+    bottom: auto;
+    top: calc(100% + 8px);
+  }
+
+  .tooltip-wrap:hover .tooltip-bubble,
+  .tooltip-wrap:focus-within .tooltip-bubble {
+    transform: translateX(-50%) translateY(0);
+  }
+}
+
+.column-edge {
+  position: relative;
+  width: 0;
+  flex: 0 0 0;
+  z-index: 3;
+
+  .tooltip-wrap {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+  }
+
+  .tooltip-bubble {
+    top: calc(100% + 8px);
+    bottom: auto;
+  }
+}
+
+.edge-add-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  padding: 4px;
+  border: 2px solid var(--btn-text);
+  border-radius: 16px;
+  background: var(--btn-bg);
+  color: var(--btn-text);
+  opacity: 0;
+  pointer-events: none;
+  transition:
+    opacity 0.15s,
+    background 0.15s;
+  cursor: pointer;
+
+  svg {
+    width: 24px;
+    height: 24px;
+    flex-shrink: 0;
+  }
+
+  &:focus-visible {
+    outline: 3px solid currentColor;
+    outline-offset: 2px;
+    opacity: 1;
+    pointer-events: auto;
+  }
 }
 
 // ─── Column buttons ───────────────────────────────────────────────────────────
@@ -211,8 +367,9 @@
   justify-content: center;
   width: 32px;
   height: 32px;
-  border: 1px solid currentColor;
-  border-radius: 6px;
+  padding: 4px;
+  border: none;
+  border-radius: 8px;
   background: transparent;
   color: inherit;
   font-size: 16px;
@@ -224,14 +381,14 @@
 
   svg {
     display: block;
-    width: 16px;
-    height: 16px;
+    width: 24px;
+    height: 24px;
     flex-shrink: 0;
   }
 
   &:hover {
     opacity: 1;
-    background: var(--col-btn-hover-bg);
+    background: color-mix(in srgb, currentColor 15%, transparent);
   }
 
   &:focus-visible {
@@ -242,11 +399,29 @@
   }
 }
 
+.column-dragging {
+  opacity: 0.45;
+}
+
+.column-drag-over {
+  box-shadow: inset 4px 0 0 color-mix(in srgb, currentColor 45%, transparent);
+}
+
 .column:hover .col-btn-lock,
 .column:hover .col-btn-copy,
+.column:hover .col-btn-remove,
 .column:focus-within .col-btn-lock,
-.column:focus-within .col-btn-copy {
+.column:focus-within .col-btn-copy,
+.column:focus-within .col-btn-remove {
   opacity: 0.75;
+}
+
+.column:hover + .column-edge .edge-add-btn,
+.column-edge:hover .edge-add-btn,
+.column-edge:focus-within .edge-add-btn,
+.column:focus-within + .column-edge .edge-add-btn {
+  opacity: 0.9;
+  pointer-events: auto;
 }
 
 .col-btn-lock-locked,
@@ -260,11 +435,17 @@
 
 @media (hover: none) {
   .col-btn-lock,
-  .col-btn-copy {
+  .col-btn-copy,
+  .col-btn-remove {
     opacity: 0.75;
   }
 
   .col-btn-lock-locked {
     opacity: 1;
+  }
+
+  .edge-add-btn {
+    opacity: 0.9;
+    pointer-events: auto;
   }
 }

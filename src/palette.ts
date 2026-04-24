@@ -75,3 +75,67 @@ export function removeColumn(columns: PaletteColumn[]): PaletteColumn[] {
   if (columns.length <= MIN_COLUMNS) return columns;
   return columns.slice(0, -1);
 }
+
+/** Remove a specific column by id, respecting minimum */
+export function removeColumnById(
+  columns: PaletteColumn[],
+  id: string,
+): PaletteColumn[] {
+  if (columns.length <= MIN_COLUMNS) return columns;
+  return columns.filter((col) => col.id !== id);
+}
+
+/** Move a column to a target index */
+export function reorderColumns(
+  columns: PaletteColumn[],
+  sourceId: string,
+  targetIndex: number,
+): PaletteColumn[] {
+  const sourceIndex = columns.findIndex((col) => col.id === sourceId);
+  if (sourceIndex === -1) return columns;
+
+  const next = [...columns];
+  const [moved] = next.splice(sourceIndex, 1);
+
+  let clampedTarget = Math.max(0, Math.min(targetIndex, next.length));
+  if (sourceIndex < clampedTarget) clampedTarget -= 1;
+
+  next.splice(clampedTarget, 0, moved);
+  return next;
+}
+
+function midpointHex(leftHex: string, rightHex: string): string {
+  const leftR = parseInt(leftHex.slice(0, 2), 16);
+  const leftG = parseInt(leftHex.slice(2, 4), 16);
+  const leftB = parseInt(leftHex.slice(4, 6), 16);
+
+  const rightR = parseInt(rightHex.slice(0, 2), 16);
+  const rightG = parseInt(rightHex.slice(2, 4), 16);
+  const rightB = parseInt(rightHex.slice(4, 6), 16);
+
+  const midR = Math.round((leftR + rightR) / 2);
+  const midG = Math.round((leftG + rightG) / 2);
+  const midB = Math.round((leftB + rightB) / 2);
+
+  return [midR, midG, midB]
+    .map((value) => value.toString(16).padStart(2, "0").toUpperCase())
+    .join("");
+}
+
+/** Insert a new column between the given column and its right neighbor */
+export function insertColumnBetween(
+  columns: PaletteColumn[],
+  leftId: string,
+): PaletteColumn[] {
+  const leftIndex = columns.findIndex((col) => col.id === leftId);
+  if (leftIndex === -1 || leftIndex >= columns.length - 1) return columns;
+
+  const left = columns[leftIndex];
+  const right = columns[leftIndex + 1];
+  const mid = midpointHex(left.color, right.color);
+
+  const inserted = makeColumn(mid);
+  const next = [...columns];
+  next.splice(leftIndex + 1, 0, inserted);
+  return next;
+}

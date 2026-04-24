@@ -22,6 +22,14 @@
   --brand-grad-1: #aa3bff;
   --brand-grad-2: #ff3e8a;
   --brand-grad-3: #ff8c00;
+  --brand-gradient: linear-gradient(
+    120deg,
+    var(--brand-grad-1) 0%,
+    var(--brand-grad-2) 15%,
+    var(--brand-grad-3) 50%,
+    var(--brand-grad-2) 85%,
+    var(--brand-grad-1) 100%
+  );
   --brand-focus-outline: #fff;
   --brand-focus-halo: #3d2f5e;
 
@@ -37,8 +45,11 @@
   --btn-copied-border: #a3d9b3;
   --btn-copied-text: #155724;
 
-  --col-btn-hover-bg: rgba(0, 0, 0, 0.08);
   --col-btn-focus-halo: rgba(255, 255, 255, 0.35);
+
+  --tooltip-bg: rgb(20 24 38 / 95%);
+  --tooltip-text: #f6f7fb;
+  --tooltip-border: rgb(255 255 255 / 12%);
 
   font: 18px/145% var(--sans);
   letter-spacing: 0.18px;
@@ -79,7 +90,6 @@
     --btn-copied-bg: #1e3a2a;
     --btn-copied-border: #2e5c40;
     --btn-copied-text: #7de8a8;
-    --col-btn-hover-bg: rgba(255, 255, 255, 0.16);
     --col-btn-focus-halo: rgba(0, 0, 0, 0.35);
   }
 
