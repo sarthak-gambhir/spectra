@@ -11,6 +11,7 @@ type ColorColumnProps = {
   totalColumns: number;
   details?: ColorDetails;
   isCopied: boolean;
+  isColorPickerOpen: boolean;
   isDragging: boolean;
   isDragOver: boolean;
   canRemove: boolean;
@@ -30,7 +31,9 @@ type ColorColumnProps = {
   onColumnDragEnd: () => void;
   onToggleLock: (id: string) => void;
   onCopyOne: (column: PaletteColumn) => void;
+  onSetColor: (id: string, value: string) => void;
   onRemoveOne: (id: string) => void;
+  onToggleColorPicker: (id: string) => void;
   onPointerUp: (event: React.PointerEvent<HTMLElement>) => void;
 };
 
@@ -40,6 +43,7 @@ export default function ColorColumn({
   totalColumns,
   details,
   isCopied,
+  isColorPickerOpen,
   isDragging,
   isDragOver,
   canRemove,
@@ -51,7 +55,9 @@ export default function ColorColumn({
   onColumnDragEnd,
   onToggleLock,
   onCopyOne,
+  onSetColor,
   onRemoveOne,
+  onToggleColorPicker,
   onPointerUp,
 }: ColorColumnProps) {
   const fg = details?.bestContrast ?? contrastColor(column.color);
@@ -81,12 +87,16 @@ export default function ColorColumn({
         {isCopied ? "Copied!" : `#${column.color}`}
       </div>
       <ColumnActions
+        color={column.color}
         isLocked={column.locked}
         isCopied={isCopied}
         canRemove={canRemove}
+        isColorPickerOpen={isColorPickerOpen}
         onToggleLock={() => onToggleLock(column.id)}
         onCopy={() => onCopyOne(column)}
+        onSetColor={(value) => onSetColor(column.id, value)}
         onRemove={() => onRemoveOne(column.id)}
+        onToggleColorPicker={() => onToggleColorPicker(column.id)}
         onPointerUp={onPointerUp}
       />
     </div>

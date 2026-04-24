@@ -16,6 +16,19 @@
   }
 }
 
+.color-picker-popover {
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  transform: translateX(-50%) translateY(8px);
+  background: var(--popover-bg);
+  border: 1px solid var(--popover-border);
+  border-radius: 8px;
+  padding: 12px;
+  z-index: 100;
+  width: 200px;
+}
+
 .col-btn {
   display: inline-flex;
   align-items: center;
@@ -56,9 +69,11 @@
 
 .column:hover .col-btn-lock,
 .column:hover .col-btn-copy,
+.column:hover .col-btn-color,
 .column:hover .col-btn-remove,
 .column:focus-within .col-btn-lock,
 .column:focus-within .col-btn-copy,
+.column:focus-within .col-btn-color,
 .column:focus-within .col-btn-remove {
   opacity: 0.75;
 }
@@ -75,6 +90,7 @@
 @media (hover: none) {
   .col-btn-lock,
   .col-btn-copy,
+  .col-btn-color,
   .col-btn-remove {
     opacity: 0.75;
   }
@@ -82,4 +98,12 @@
   .col-btn-lock-locked {
     opacity: 1;
   }
+}
+
+.col-btn-color-input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
 }

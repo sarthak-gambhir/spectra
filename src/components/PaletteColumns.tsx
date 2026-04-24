@@ -1,4 +1,4 @@
-import { Fragment } from "react";
+import { Fragment, useState } from "react";
 import type { PaletteColumn } from "../palette";
 import type { ColorDetails } from "../views/PaletteView";
 import ColorColumn from "./ColorColumn";
@@ -27,6 +27,7 @@ type PaletteColumnsProps = {
   onColumnDragEnd: () => void;
   onToggleLock: (id: string) => void;
   onCopyOne: (column: PaletteColumn) => void;
+  onSetColor: (id: string, value: string) => void;
   onRemoveOne: (id: string) => void;
   onAddBetween: (leftId: string) => void;
   onPointerUp: (event: React.PointerEvent<HTMLElement>) => void;
@@ -46,10 +47,29 @@ export default function PaletteColumns({
   onColumnDragEnd,
   onToggleLock,
   onCopyOne,
+  onSetColor,
   onRemoveOne,
   onAddBetween,
   onPointerUp,
 }: PaletteColumnsProps) {
+  const [openColorPickerColumnId, setOpenColorPickerColumnId] = useState<
+    string | null
+  >(null);
+
+  const handleToggleColorPicker = (columnId: string) => {
+    setOpenColorPickerColumnId((currentId) =>
+      currentId === columnId ? null : columnId,
+    );
+  };
+
+  const handleRemoveOne = (id: string) => {
+    if (openColorPickerColumnId === id) {
+      setOpenColorPickerColumnId(null);
+    }
+
+    onRemoveOne(id);
+  };
+
   return (
     <main className="palette">
       {columns.map((column, index) => (
@@ -60,6 +80,7 @@ export default function PaletteColumns({
             totalColumns={columns.length}
             details={colorDetailsByHex[column.color.toUpperCase()]}
             isCopied={copiedId === column.id}
+            isColorPickerOpen={openColorPickerColumnId === column.id}
             isDragging={draggedId === column.id}
             isDragOver={dragOverIndex === index}
             canRemove={columns.length > 2}
@@ -71,7 +92,9 @@ export default function PaletteColumns({
             onColumnDragEnd={onColumnDragEnd}
             onToggleLock={onToggleLock}
             onCopyOne={onCopyOne}
-            onRemoveOne={onRemoveOne}
+            onSetColor={onSetColor}
+            onRemoveOne={handleRemoveOne}
+            onToggleColorPicker={handleToggleColorPicker}
             onPointerUp={onPointerUp}
           />
           {index < columns.length - 1 ? (

@@ -13,8 +13,10 @@ import {
   removeColumnById,
   insertColumnBetween,
   reorderColumns,
+  setColumnColor,
 } from "../palette";
 import { contrastColor } from "../utils/color";
+import { normalizeHex } from "../utils/color";
 import { A11yLiveRegion, PaletteColumns, PaletteHeader } from "../components";
 import "./PaletteView.scss";
 
@@ -185,6 +187,10 @@ export default function PaletteView() {
     setColumns((prev) => removeColumnById(prev, id));
   const handleAddBetween = (leftId: string) =>
     setColumns((prev) => insertColumnBetween(prev, leftId));
+  const handleSetColor = (id: string, value: string) => {
+    const nextColor = normalizeHex(value);
+    setColumns((prev) => setColumnColor(prev, id, nextColor));
+  };
 
   const moveWithKeyboard = useCallback(
     (sourceId: string, index: number, delta: -1 | 1) => {
@@ -293,6 +299,7 @@ export default function PaletteView() {
         onColumnDragEnd={onColumnDragEnd}
         onToggleLock={handleToggleLock}
         onCopyOne={handleCopyOne}
+        onSetColor={handleSetColor}
         onRemoveOne={handleRemoveOne}
         onAddBetween={handleAddBetween}
         onPointerUp={blurAfterPointerUp}
