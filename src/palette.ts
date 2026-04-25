@@ -106,8 +106,7 @@ export function reorderColumns(
   const next = [...columns];
   const [moved] = next.splice(sourceIndex, 1);
 
-  let clampedTarget = Math.max(0, Math.min(targetIndex, next.length));
-  if (sourceIndex < clampedTarget) clampedTarget -= 1;
+  const clampedTarget = Math.max(0, Math.min(targetIndex, next.length));
 
   next.splice(clampedTarget, 0, moved);
   return next;

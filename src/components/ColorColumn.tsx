@@ -29,6 +29,9 @@ type ColorColumnProps = {
   onColumnDragOver: (event: React.DragEvent<HTMLDivElement>) => void;
   onColumnDrop: (index: number) => void;
   onColumnDragEnd: () => void;
+  onTouchReorderStart: (columnId: string, index: number) => void;
+  onTouchReorderMove: (clientX: number, clientY: number) => void;
+  onTouchReorderEnd: () => void;
   onToggleLock: (id: string) => void;
   onCopyOne: (column: PaletteColumn) => void;
   onSetColor: (id: string, value: string) => void;
@@ -53,6 +56,9 @@ export default function ColorColumn({
   onColumnDragOver,
   onColumnDrop,
   onColumnDragEnd,
+  onTouchReorderStart,
+  onTouchReorderMove,
+  onTouchReorderEnd,
   onToggleLock,
   onCopyOne,
   onSetColor,
@@ -62,9 +68,44 @@ export default function ColorColumn({
 }: ColorColumnProps) {
   const fg = details?.bestContrast ?? contrastColor(column.color);
 
+  const onHandlePointerDown = (event: React.PointerEvent<HTMLDivElement>) => {
+    const isTouchLike =
+      event.pointerType === "touch" || event.pointerType === "pen";
+    if (!isTouchLike) return;
+
+    event.preventDefault();
+    event.currentTarget.setPointerCapture(event.pointerId);
+    onTouchReorderStart(column.id, index);
+    onTouchReorderMove(event.clientX, event.clientY);
+  };
+
+  const onHandlePointerMove = (event: React.PointerEvent<HTMLDivElement>) => {
+    const isTouchLike =
+      event.pointerType === "touch" || event.pointerType === "pen";
+    if (!isTouchLike) return;
+
+    if (!event.currentTarget.hasPointerCapture(event.pointerId)) return;
+    event.preventDefault();
+    onTouchReorderMove(event.clientX, event.clientY);
+  };
+
+  const onHandlePointerUpOrCancel = (
+    event: React.PointerEvent<HTMLDivElement>,
+  ) => {
+    const isTouchLike =
+      event.pointerType === "touch" || event.pointerType === "pen";
+    if (!isTouchLike) return;
+
+    if (event.currentTarget.hasPointerCapture(event.pointerId)) {
+      event.currentTarget.releasePointerCapture(event.pointerId);
+    }
+    onTouchReorderEnd();
+  };
+
   return (
     <div
       className={`column ${isDragging ? "column-dragging" : ""} ${isDragOver ? "column-drag-over" : ""}`}
+      data-column-id={column.id}
       style={{ backgroundColor: `#${column.color}`, color: fg }}
       onDragEnter={() => onColumnDragEnter(index)}
       onDragOver={onColumnDragOver}
@@ -78,6 +119,10 @@ export default function ColorColumn({
         className="column-drag-handle"
         draggable
         onDragStart={(event) => onColumnDragStart(event, column.id, index)}
+        onPointerDown={onHandlePointerDown}
+        onPointerMove={onHandlePointerMove}
+        onPointerUp={onHandlePointerUpOrCancel}
+        onPointerCancel={onHandlePointerUpOrCancel}
         aria-hidden
       >
         <RiDragMove2Line />

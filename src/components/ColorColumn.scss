@@ -23,10 +23,6 @@
     flex-direction: row;
     min-height: 120px;
     height: 120px;
-
-    .column-meta-container {
-      align-items: flex-start;
-    }
   }
 }
 
@@ -43,6 +39,7 @@
   color: inherit;
   opacity: 0;
   cursor: grab;
+  touch-action: none;
   transition: opacity 0.15s;
 
   svg {
@@ -61,6 +58,7 @@
     left: auto;
     transform: none;
     padding: 16px;
+    opacity: 1;
   }
 }
 
@@ -110,15 +108,16 @@
 
 .column-drag-over {
   border-style: solid;
-  border-width: 0 0 0 8px;
-  border-image: linear-gradient(
-      to right,
-      var(--dark) 0%,
-      var(--dark) 2%,
-      var(--brand-grad-3) 3%,
-      var(--brand-grad-3) 9%,
-      var(--dark) 10%,
-      var(--dark) 12%
+  border-width: 8px;
+  border-image: radial-gradient(
+      circle,
+      var(--brand-grad-1) 0%,
+      var(--brand-grad-2) 20%,
+      var(--brand-grad-3) 40%,
+      var(--brand-grad-3) 60%,
+      var(--brand-grad-2) 80%,
+      var(--brand-grad-1) 100%
     )
-    12%;
+    8;
+  transform: scaleZ(1.2);
 }

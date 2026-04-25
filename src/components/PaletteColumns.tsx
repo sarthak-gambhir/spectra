@@ -25,6 +25,9 @@ type PaletteColumnsProps = {
   onColumnDragOver: (event: React.DragEvent<HTMLDivElement>) => void;
   onColumnDrop: (index: number) => void;
   onColumnDragEnd: () => void;
+  onTouchReorderStart: (columnId: string, index: number) => void;
+  onTouchReorderMove: (clientX: number, clientY: number) => void;
+  onTouchReorderEnd: () => void;
   onToggleLock: (id: string) => void;
   onCopyOne: (column: PaletteColumn) => void;
   onSetColor: (id: string, value: string) => void;
@@ -45,6 +48,9 @@ export default function PaletteColumns({
   onColumnDragOver,
   onColumnDrop,
   onColumnDragEnd,
+  onTouchReorderStart,
+  onTouchReorderMove,
+  onTouchReorderEnd,
   onToggleLock,
   onCopyOne,
   onSetColor,
@@ -90,6 +96,9 @@ export default function PaletteColumns({
             onColumnDragOver={onColumnDragOver}
             onColumnDrop={onColumnDrop}
             onColumnDragEnd={onColumnDragEnd}
+            onTouchReorderStart={onTouchReorderStart}
+            onTouchReorderMove={onTouchReorderMove}
+            onTouchReorderEnd={onTouchReorderEnd}
             onToggleLock={onToggleLock}
             onCopyOne={onCopyOne}
             onSetColor={onSetColor}

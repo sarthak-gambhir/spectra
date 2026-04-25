@@ -5,10 +5,7 @@ import "./PaletteHeader.scss";
 
 type PaletteHeaderProps = {
   onRegenerate: () => void;
-  onAdd: () => void;
-  onRemove: () => void;
   onCopyAll: () => void;
-  canRemove: boolean;
   isAllCopied: boolean;
   onPointerUp: (event: React.PointerEvent<HTMLElement>) => void;
 };
@@ -22,10 +19,7 @@ export default function PaletteHeader(props: PaletteHeaderProps) {
       </div>
       <HeaderActions
         onRegenerate={props.onRegenerate}
-        onAdd={props.onAdd}
-        onRemove={props.onRemove}
         onCopyAll={props.onCopyAll}
-        canRemove={props.canRemove}
         isAllCopied={props.isAllCopied}
         onPointerUp={props.onPointerUp}
       />
