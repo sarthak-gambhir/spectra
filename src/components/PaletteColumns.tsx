@@ -77,7 +77,7 @@ export default function PaletteColumns({
   };
 
   return (
-    <main className="palette">
+    <div className="palette">
       {columns.map((column, index) => (
         <Fragment key={column.id}>
           <ColorColumn
@@ -118,6 +118,6 @@ export default function PaletteColumns({
           ) : null}
         </Fragment>
       ))}
-    </main>
+    </div>
   );
 }

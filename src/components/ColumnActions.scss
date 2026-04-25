@@ -26,7 +26,7 @@
   position: absolute;
   top: 100%;
   left: 50%;
-  transform: translateX(-50%) translateY(8px);
+  transform: translateX(calc(-50% + 16px)) translateY(8px);
   background: var(--popover-bg);
   border: 1px solid var(--popover-border);
   border-radius: 8px;
@@ -71,11 +71,6 @@
     box-shadow: 0 0 0 5px var(--col-btn-focus-halo);
     opacity: 1;
   }
-
-  &:disabled {
-    cursor: no-drop;
-    opacity: 0.25;
-  }
 }
 
 .column:hover .col-btn-lock,
@@ -113,6 +108,10 @@
 
   .col-btn-lock-locked {
     opacity: 1;
+  }
+  .col-btn:disabled {
+    cursor: no-drop;
+    opacity: 0.25;
   }
 }
 

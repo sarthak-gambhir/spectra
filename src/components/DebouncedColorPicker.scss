@@ -6,8 +6,19 @@
   transform-origin: top left;
   animation: color-picker-enter 200ms ease-out forwards;
 
-  .color-picker-close-btn {
-    display: none;
+  @media (min-width: 601px) {
+    .color-picker-popover {
+      padding: 0;
+    }
+    .color-picker-popover-header {
+      display: none;
+    }
+
+    .react-colorful {
+      border: 2px solid var(--brand-grad-1);
+      outline: 2px solid var(--brand-grad-3);
+      border-radius: 10px;
+    }
   }
 
   @media (max-width: 600px) {
@@ -21,6 +32,7 @@
     flex-direction: column;
     height: 100%;
     width: fill-available;
+    width: -moz-available;
     width: -webkit-fill-available;
     padding: 0 10vw;
 
@@ -41,6 +53,7 @@
       left: auto;
       transform: none;
       width: fill-available;
+      width: -moz-available;
       width: -webkit-fill-available;
       max-width: 400px;
       margin-bottom: 20px;
@@ -59,6 +72,10 @@
         .color-picker-preview {
           min-height: 32px;
           flex: 1;
+
+          &.original-color-btn {
+            border: none;
+          }
         }
         .color-picker-close-btn {
           z-index: 1;

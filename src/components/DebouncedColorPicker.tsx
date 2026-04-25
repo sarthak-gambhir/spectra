@@ -11,6 +11,7 @@ type Props = {
 };
 
 const DebouncedColorPicker = (props: Props) => {
+  const originalColorState = React.useState(props.color);
   const [innerColor, setInnerColor] = React.useState(`#${props.color}`);
 
   const { onSetColor } = props;
@@ -23,16 +24,21 @@ const DebouncedColorPicker = (props: Props) => {
         e.stopPropagation();
         onSetColor(innerColor);
       }}
-      onBlur={() => {
-        props.onToggleColorPicker();
-      }}
+      onBlur={(e) => e.stopPropagation()}
     >
       <div
         className="color-picker-backdrop"
         onClick={() => props.onToggleColorPicker()}
       />
-      <div className="color-picker-popover">
+      <div className="color-picker-popover" tabIndex={1}>
         <div className="color-picker-popover-header">
+          <button
+            className="color-picker-preview original-color-btn"
+            style={{ backgroundColor: `#${originalColorState[0]}` }}
+            onClick={() => {
+              setInnerColor(`#${originalColorState[0]}`);
+            }}
+          />
           <div
             className="color-picker-preview"
             style={{ backgroundColor: innerColor }}
