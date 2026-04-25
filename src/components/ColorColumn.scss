@@ -104,7 +104,7 @@
 
 .column-dragging {
   opacity: 0.75;
-  border: 8px solid var(--dark);
+  border: 8px solid currentColor;
 
   &::before {
     content: "DRAG";
