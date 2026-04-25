@@ -1,5 +1,5 @@
 import { Fragment, useState } from "react";
-import type { PaletteColumn } from "../palette";
+import { canInsertBetweenColors, type PaletteColumn } from "../palette";
 import type { ColorDetails } from "../views/PaletteView";
 import ColorColumn from "./ColorColumn";
 import ColumnEdge from "./ColumnEdge";
@@ -83,7 +83,7 @@ export default function PaletteColumns({
             isColorPickerOpen={openColorPickerColumnId === column.id}
             isDragging={draggedId === column.id}
             isDragOver={dragOverIndex === index}
-            canRemove={columns.length > 2}
+            canRemove={columns.length > 2 && !column.locked}
             onColumnKeyDown={onColumnKeyDown}
             onColumnDragStart={onColumnDragStart}
             onColumnDragEnter={onColumnDragEnter}
@@ -100,6 +100,10 @@ export default function PaletteColumns({
           {index < columns.length - 1 ? (
             <ColumnEdge
               onAddBetween={() => onAddBetween(column.id)}
+              canAddBetween={canInsertBetweenColors(
+                column.color,
+                columns[index + 1].color,
+              )}
               onPointerUp={onPointerUp}
             />
           ) : null}

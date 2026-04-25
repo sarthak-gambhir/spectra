@@ -8,12 +8,17 @@
     position: absolute;
     left: 50%;
     top: 50%;
-    transform: translate(-50%, -50%);
+    margin-left: -16px;
+    margin-top: -16px;
   }
 
   .tooltip-bubble {
     top: calc(100% + 8px);
     bottom: auto;
+  }
+
+  @media screen {
+    width: 100%;
   }
 }
 
@@ -55,6 +60,17 @@
 .column:focus-within + .column-edge .edge-add-btn {
   opacity: 0.9;
   pointer-events: auto;
+
+  &:disabled {
+    cursor: not-allowed;
+    opacity: 0.45;
+  }
+}
+
+.edge-add-btn:hover + .tooltip-bubble,
+.edge-add-btn:focus-visible + .tooltip-bubble {
+  opacity: 1;
+  visibility: visible;
 }
 
 @media (hover: none) {

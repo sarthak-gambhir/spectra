@@ -64,6 +64,12 @@ export default function ColumnActions({
     });
   }, [isColorPickerOpen]);
 
+  const lockedColorDeleteTooltip = isLocked
+    ? "Color is locked"
+    : !canRemove
+      ? "At least two colors are required."
+      : "Remove color";
+
   return (
     <div className="column-actions">
       <Tooltip content={isLocked ? "Unlock" : "Lock"}>
@@ -97,39 +103,40 @@ export default function ColumnActions({
           </button>
         )}
       </Tooltip>
-      {isColorPickerOpen && pickerPosition && (
+      {isColorPickerOpen && pickerPosition && !isLocked && (
         <DebouncedColorPicker
           color={color}
           onSetColor={onSetColor}
           position={pickerPosition}
         />
       )}
-      <Tooltip content="Pick color">
+      <Tooltip content={isLocked ? "Color is locked" : "Pick color"}>
         {(tooltipId) => (
           <>
             <button
               className="col-btn col-btn-color"
               onClick={onToggleColorPicker}
               onPointerUp={onPointerUp}
-              aria-label="Pick color"
+              aria-label={isLocked ? "Color is locked" : "Pick color"}
               aria-describedby={tooltipId}
               ref={pickerButtonRef}
               aria-haspopup="true"
-              aria-expanded={isColorPickerOpen}
+              aria-expanded={isColorPickerOpen && !isLocked}
+              disabled={isLocked}
             >
               <RiPaletteLine aria-hidden />
             </button>
           </>
         )}
       </Tooltip>
-      <Tooltip content="Remove color">
+      <Tooltip content={lockedColorDeleteTooltip}>
         {(tooltipId) => (
           <button
             className="col-btn col-btn-remove"
             onClick={onRemove}
             onPointerUp={onPointerUp}
             disabled={!canRemove}
-            aria-label="Remove color"
+            aria-label={isLocked ? "Color locked" : "Remove color"}
             aria-describedby={tooltipId}
           >
             <RiCloseLine aria-hidden />

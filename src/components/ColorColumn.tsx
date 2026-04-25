@@ -82,9 +82,11 @@ export default function ColorColumn({
       >
         <RiDragMove2Line />
       </div>
-      <div className="column-title">{details?.paletteTitle || "..."}</div>
-      <div className="column-hex">
-        {isCopied ? "Copied!" : `#${column.color}`}
+      <div className="column-meta-container">
+        <div className="column-title">{details?.paletteTitle || "..."}</div>
+        <div className="column-hex">
+          {isCopied ? "Copied!" : `#${column.color}`}
+        </div>
       </div>
       <ColumnActions
         color={column.color}

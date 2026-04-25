@@ -1,4 +1,6 @@
 :root {
+  --dark: #16171d;
+  --light: #f6f7fb;
   --text: #6b6375;
   --text-h: #08060d;
   --bg: #fff;
@@ -94,6 +96,19 @@
 
 body {
   margin: 0;
+}
+
+// Scrollbar
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--dark);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--brand-gradient);
+  border-radius: 4px;
 }
 
 h1,

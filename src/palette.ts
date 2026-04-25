@@ -131,6 +131,33 @@ function midpointHex(leftHex: string, rightHex: string): string {
     .join("");
 }
 
+function rgbFromHex(hex: string): [number, number, number] {
+  return [
+    parseInt(hex.slice(0, 2), 16),
+    parseInt(hex.slice(2, 4), 16),
+    parseInt(hex.slice(4, 6), 16),
+  ];
+}
+
+/**
+ * Insert between is allowed unless both colors are effectively identical
+ * across channels (each RGB channel differs by at most 1).
+ */
+export function canInsertBetweenColors(
+  leftHex: string,
+  rightHex: string,
+): boolean {
+  const [leftR, leftG, leftB] = rgbFromHex(leftHex);
+  const [rightR, rightG, rightB] = rgbFromHex(rightHex);
+
+  const isTooClose =
+    Math.abs(leftR - rightR) <= 1 &&
+    Math.abs(leftG - rightG) <= 1 &&
+    Math.abs(leftB - rightB) <= 1;
+
+  return !isTooClose;
+}
+
 /** Insert a new column between the given column and its right neighbor */
 export function insertColumnBetween(
   columns: PaletteColumn[],
@@ -141,6 +168,8 @@ export function insertColumnBetween(
 
   const left = columns[leftIndex];
   const right = columns[leftIndex + 1];
+  if (!canInsertBetweenColors(left.color, right.color)) return columns;
+
   const mid = midpointHex(left.color, right.color);
 
   const inserted = makeColumn(mid);
