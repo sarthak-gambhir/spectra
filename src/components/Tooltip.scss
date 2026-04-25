@@ -5,10 +5,7 @@
 }
 
 .tooltip-bubble {
-  position: absolute;
-  left: 50%;
-  bottom: calc(100% + 8px);
-  transform: translateX(-50%) translateY(4px);
+  position: fixed;
   background: var(--tooltip-bg);
   color: var(--tooltip-text);
   border: 1px solid var(--tooltip-border);
@@ -26,11 +23,27 @@
     transform 0.16s ease,
     visibility 0.16s ease;
   z-index: 50;
+
+  // Position-specific transforms for proper alignment
+  &.tooltip-bottom {
+    transform: translateX(-50%) translateY(0);
+  }
+
+  &.tooltip-top {
+    transform: translateX(-50%) translateY(0);
+  }
+
+  &.tooltip-left {
+    transform: translateX(0) translateY(-50%);
+  }
+
+  &.tooltip-right {
+    transform: translateX(0) translateY(-50%);
+  }
 }
 
 .tooltip-wrap:hover .tooltip-bubble,
 .tooltip-wrap:focus-within .tooltip-bubble {
   opacity: 1;
   visibility: visible;
-  transform: translateX(-50%) translateY(0);
 }
