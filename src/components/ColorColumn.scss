@@ -103,7 +103,35 @@
 }
 
 .column-dragging {
-  opacity: 0.45;
+  opacity: 0.75;
+  border: 8px solid var(--dark);
+
+  &::before {
+    content: "DRAG";
+    font-family: var(--sans);
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    position: absolute;
+    top: 40px;
+    border: 2px dashed currentColor;
+    color: currentColor;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    border-radius: 4px;
+    width: 60px;
+    height: 20px;
+  }
+
+  @media (max-width: 600px) {
+    &::before {
+      left: 10px;
+      top: 10px;
+      width: 60px;
+    }
+  }
 }
 
 .column-drag-over {
