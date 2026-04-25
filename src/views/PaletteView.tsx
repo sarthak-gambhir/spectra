@@ -7,8 +7,6 @@ import {
   paletteToParam,
   locksToParam,
   regenerate,
-  addColumn,
-  removeColumn,
   toggleLock,
   removeColumnById,
   insertColumnBetween,
@@ -179,8 +177,6 @@ export default function PaletteView() {
   }, [columns, colorDetailsByHex]);
 
   const handleRegenerate = () => setColumns((prev) => regenerate(prev));
-  const handleAdd = () => setColumns((prev) => addColumn(prev));
-  const handleRemove = () => setColumns((prev) => removeColumn(prev));
   const handleToggleLock = (id: string) =>
     setColumns((prev) => toggleLock(prev, id));
   const handleRemoveOne = (id: string) =>
@@ -261,6 +257,40 @@ export default function PaletteView() {
     setDragOverIndex(null);
   };
 
+  const onTouchReorderStart = (columnId: string, index: number) => {
+    setDraggedId(columnId);
+    setDragOverIndex(index);
+  };
+
+  const onTouchReorderMove = (clientX: number, clientY: number) => {
+    if (!draggedId) return;
+
+    const target = document
+      .elementFromPoint(clientX, clientY)
+      ?.closest<HTMLElement>("[data-column-id]");
+    if (!target) return;
+
+    const targetId = target.dataset.columnId;
+    if (!targetId) return;
+
+    const targetIndex = columns.findIndex((column) => column.id === targetId);
+    if (targetIndex === -1 || targetIndex === dragOverIndex) return;
+
+    setDragOverIndex(targetIndex);
+  };
+
+  const onTouchReorderEnd = () => {
+    if (!draggedId || dragOverIndex == null) {
+      setDraggedId(null);
+      setDragOverIndex(null);
+      return;
+    }
+
+    setColumns((prev) => reorderColumns(prev, draggedId, dragOverIndex));
+    setDraggedId(null);
+    setDragOverIndex(null);
+  };
+
   const blurAfterPointerUp = (event: React.PointerEvent<HTMLElement>) => {
     event.currentTarget.blur();
   };
@@ -278,10 +308,7 @@ export default function PaletteView() {
       <A11yLiveRegion message={a11yStatus} />
       <PaletteHeader
         onRegenerate={handleRegenerate}
-        onAdd={handleAdd}
-        onRemove={handleRemove}
         onCopyAll={handleCopyAll}
-        canRemove={columns.length > 2}
         isAllCopied={copiedId === "all"}
         onPointerUp={blurAfterPointerUp}
       />
@@ -297,6 +324,9 @@ export default function PaletteView() {
         onColumnDragOver={onColumnDragOver}
         onColumnDrop={onColumnDrop}
         onColumnDragEnd={onColumnDragEnd}
+        onTouchReorderStart={onTouchReorderStart}
+        onTouchReorderMove={onTouchReorderMove}
+        onTouchReorderEnd={onTouchReorderEnd}
         onToggleLock={handleToggleLock}
         onCopyOne={handleCopyOne}
         onSetColor={handleSetColor}

@@ -1,10 +1,75 @@
 .debounced-color-picker {
   position: fixed;
-  z-index: 1;
+  z-index: 100;
   opacity: 0;
   transform: translateY(6px) scale(0.98);
   transform-origin: top left;
   animation: color-picker-enter 200ms ease-out forwards;
+
+  .color-picker-close-btn {
+    display: none;
+  }
+
+  @media (max-width: 600px) {
+    position: fixed;
+    left: 0 !important;
+    top: 0 !important;
+    transform: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    height: 100%;
+    width: fill-available;
+    width: -webkit-fill-available;
+    padding: 0 10vw;
+
+    .color-picker-backdrop {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      transform-origin: 0 0;
+      background: color-mix(in srgb, var(--bg) 80%, transparent);
+    }
+
+    .color-picker-popover {
+      background-color: white;
+      position: relative;
+      top: auto;
+      left: auto;
+      transform: none;
+      width: fill-available;
+      width: -webkit-fill-available;
+      max-width: 400px;
+      margin-bottom: 20px;
+      display: flex;
+      flex-direction: column;
+
+      .color-picker-popover-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding-bottom: 8px;
+        border-bottom: 1px solid var(--popover-border);
+        margin-bottom: 12px;
+        gap: 32px;
+
+        .color-picker-preview {
+          min-height: 32px;
+          flex: 1;
+        }
+        .color-picker-close-btn {
+          z-index: 1;
+          text-align: center;
+        }
+      }
+      .react-colorful {
+        width: 100%;
+      }
+    }
+  }
 }
 
 @keyframes color-picker-enter {

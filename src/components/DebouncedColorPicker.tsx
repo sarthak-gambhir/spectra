@@ -1,15 +1,17 @@
 import React from "react";
 import { HexColorPicker } from "react-colorful";
 import "./DebouncedColorPicker.scss";
+import { RiCloseLargeLine } from "react-icons/ri";
 
 type Props = {
   color: string;
   onSetColor: (value: string) => void;
   position: { x: number; y: number };
+  onToggleColorPicker: () => void;
 };
 
 const DebouncedColorPicker = (props: Props) => {
-  const [innerColor, setInnerColor] = React.useState(props.color);
+  const [innerColor, setInnerColor] = React.useState(`#${props.color}`);
 
   const { onSetColor } = props;
 
@@ -21,13 +23,34 @@ const DebouncedColorPicker = (props: Props) => {
         e.stopPropagation();
         onSetColor(innerColor);
       }}
+      onBlur={() => {
+        props.onToggleColorPicker();
+      }}
     >
-      <HexColorPicker
-        color={innerColor}
-        onChange={(value) => {
-          setInnerColor(value);
-        }}
+      <div
+        className="color-picker-backdrop"
+        onClick={() => props.onToggleColorPicker()}
       />
+      <div className="color-picker-popover">
+        <div className="color-picker-popover-header">
+          <div
+            className="color-picker-preview"
+            style={{ backgroundColor: innerColor }}
+          />
+          <button
+            className="btn color-picker-close-btn"
+            onClick={() => props.onToggleColorPicker()}
+          >
+            <RiCloseLargeLine />
+          </button>
+        </div>
+        <HexColorPicker
+          color={innerColor}
+          onChange={(value) => {
+            setInnerColor(value);
+          }}
+        />
+      </div>
     </div>
   );
 };

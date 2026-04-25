@@ -108,6 +108,7 @@ export default function ColumnActions({
           color={color}
           onSetColor={onSetColor}
           position={pickerPosition}
+          onToggleColorPicker={onToggleColorPicker}
         />
       )}
       <Tooltip content={isLocked ? "Color is locked" : "Pick color"}>

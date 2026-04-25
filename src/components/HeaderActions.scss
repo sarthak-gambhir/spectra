@@ -11,6 +11,10 @@
     align-self: auto;
     height: auto;
     padding: 8px 16px 10px;
+
+    .btn span {
+      display: none;
+    }
   }
 }
 
